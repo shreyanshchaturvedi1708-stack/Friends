@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>For Harshita 💜</title>
+
+<style>
+body{
+ margin:0;
+ font-family:Arial;
+ height:100vh;
+ overflow:hidden;
+
+ background:
+ radial-gradient(circle at 20% 20%, #ff9aef40, transparent 25%),
+ radial-gradient(circle at 80% 30%, #a18cd140, transparent 25%),
+ radial-gradient(circle at 50% 80%, #fbc2eb40, transparent 25%),
+ linear-gradient(135deg,#d9a7ff,#fffcdc);
+
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+/* floating hearts */
+body::before{
+ content:"";
+ position:fixed;
+ width:100%;
+ height:100%;
+ background-image:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='0' y='30' font-size='22'%3E💜%3C/text%3E%3C/svg%3E");
+ opacity:0.25;
+ animation:move 25s linear infinite;
+}
+
+@keyframes move{
+ from{background-position:0 0}
+ to{background-position:400px 800px}
+}
+
+/* CARD */
+.page{
+ background:rgba(255,255,255,0.82);
+ backdrop-filter:blur(10px);
+ width:90%;
+ max-width:420px;
+ padding:22px;
+ border-radius:22px;
+ text-align:center;
+ box-shadow:0 0 20px rgba(138,43,226,0.3);
+ border:1px solid rgba(255,255,255,.4);
+}
+
+.hidden{ display:none; }
+
+.btn{
+ padding:11px 18px;
+ border:none;
+ border-radius:14px;
+ font-size:16px;
+ margin:8px;
+ cursor:pointer;
+}
+
+.yes{
+ background:#8a2be2;
+ color:white;
+ transition:.3s;
+}
+
+.yesBig{
+ background:#6a0dad;
+ color:white;
+ transform:scale(1.25);
+ box-shadow:0 0 15px #8a2be2;
+ animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+ 0%{ transform:scale(1.15);}
+ 50%{ transform:scale(1.28);}
+ 100%{ transform:scale(1.15);}
+}
+
+.no{
+ background:#eee;
+ position:absolute;
+ transition:.2s;
+}
+
+/* POPUP */
+.popup{
+ position:fixed;
+ top:0;left:0;
+ width:100%;height:100%;
+ background:rgba(0,0,0,.5);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.popbox{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ width:80%;
+ max-width:320px;
+ text-align:center;
+}
+
+/* FINAL PAGE SPECIAL */
+.heart{
+ font-size:28px;
+ animation:beat 1.3s infinite;
+}
+
+@keyframes beat{
+ 0%{transform:scale(1);}
+ 50%{transform:scale(1.2);}
+ 100%{transform:scale(1);}
+}
+
+.line{
+ opacity:0;
+ animation:show 1s forwards;
+}
+
+@keyframes show{
+ to{opacity:1;}
+}
+
+.nameGlow{
+ color:#6a0dad;
+ font-weight:bold;
+ text-shadow:0 0 8px #b266ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="p1" class="page">
+<h2>Hey Harshita 😊</h2>
+<button class="btn yes" onclick="next(1)">Next</button>
+</div>
+
+<div id="p2" class="page hidden">
+<h2>Can I ask you something?</h2>
+<button class="btn yes" onclick="next(2)">Tell me</button>
+</div>
+
+<div id="p3" class="page hidden">
+<h2>Give honest answer 💜</h2>
+<button class="btn yes" onclick="showMain()">Okay</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="page hidden">
+
+<h2>Will you be my Friend? 😊</h2>
+
+<button id="yesBtn" class="btn yes" onclick="finalPage()">
+Yes
+</button>
+
+<button id="noBtn" class="btn no" onclick="openPopup()">
+No
+</button>
+
+<div id="afterText"></div>
+
+</div>
+
+<!-- FINAL EMOTIONAL PAGE -->
+<div id="final" class="page hidden">
+
+<div class="heart">💜</div>
+
+<h2 class="nameGlow">Dosti Pakki Na?</h2>
+
+<div id="lines">
+<p class="line" style="animation-delay:.5s">
+Kuch rishte choose nahi hote,<br>bas mil jate hain 😊
+</p>
+
+<p class="line" style="animation-delay:2s">
+Tum dost bano ya na bano,<br>
+tum special hamesha rahogi 💜
+</p>
+
+<p class="line" style="animation-delay:3.5s">
+Par dil se chahta hoon ki…<br>
+<span class="nameGlow">Shreyansh & Harshita</span><br>
+ache dost bane ✨
+</p>
+
+<p class="line" style="animation-delay:5s">
+Thanks for saying YES 🥺💜
+</p>
+</div>
+
+</div>
+
+<script>
+
+function next(n){
+ document.getElementById("p"+n).classList.add("hidden");
+ document.getElementById("p"+(n+1)).classList.remove("hidden");
+}
+
+function showMain(){
+ p3.classList.add("hidden");
+ main.classList.remove("hidden");
+}
+
+let tries=0;
+
+function openPopup(){
+
+ tries++;
+
+ let msg="";
+
+ if(tries==1)
+   msg="Are you sure? 🥺";
+
+ else if(tries==2)
+   msg="Soch lo… friendship achi hoti hai 😊";
+
+ else if(tries==3)
+   msg="Ek baar aur socho na 💜";
+
+ else
+   msg="NO button is shy 😄";
+
+ let box=document.createElement("div");
+ box.className="popup";
+
+ box.innerHTML=`
+  <div class='popbox'>
+   <p>${msg}</p>
+   <button onclick='closePop(this)'>Okay</button>
+  </div>
+ `;
+
+ document.body.appendChild(box);
+}
+
+function closePop(b){
+
+ b.parentElement.parentElement.remove();
+
+ moveNo();
+
+ if(tries>=4){
+
+   noBtn.style.display="none";
+
+   yesBtn.classList.remove("yes");
+   yesBtn.classList.add("yesBig");
+   yesBtn.innerText="Yes 💜";
+
+   setTimeout(()=>{
+     afterText.innerHTML=
+     "<div style='color:#6a0dad;font-weight:bold'>Ab yes hi option hai 😊</div>";
+   },2000);
+ }
+
+ if(tries>6){
+   finalPage();
+ }
+}
+
+function moveNo(){
+ noBtn.style.left=Math.random()*60+"%";
+ noBtn.style.top=Math.random()*65+"%";
+}
+
+function finalPage(){
+ main.classList.add("hidden");
+ final.classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
